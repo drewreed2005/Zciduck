@@ -6,7 +6,7 @@
     --focus-text: #3e7e3d;
     --focus-muted: #365b35;
     --focus-accent: #ba0d0d;
-    --focus-accent-light: #e8eee4;
+    --focus-accent-light: #f3c6c3;
     --focus-border: #e8e6df;
 
     --focus-dark: #23411a;
@@ -18,7 +18,7 @@
     padding: 48px 28px 32px;
     background: var(--focus-bg);
     color: var(--focus-text);
-    font-family: inherit;
+    font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia;
     max-width: 1160px;
     margin: 0 auto;
 }

@@ -438,7 +438,7 @@ const timeout = window.setTimeout(() => {
                 <aside className="focus-sidebar">
                     <section className="affirmation-card">
                         <span className="focus-eyebrow">
-                            A QUANT LITTLE REMINDER
+                            A QUAINT LITTLE REMINDER
                         </span>
                         <p>{affirmation}</p>
                         <button onClick={newAffirmation}>

@@ -1,0 +1,254 @@
+/* Establishing the visual theme and centered page layout. */
+.pitch-page {
+    --pitch-bg: #f8f6f1;
+    --pitch-card: #ffffff;
+    --pitch-text: #3e7e3d;
+    --pitch-muted: #365b35;
+    --pitch-accent: #ba0d0d;
+    --pitch-accent-light: #f3c6c3;
+    --pitch-border: #e8e6df;
+
+    min-height: 100vh;
+    padding: 48px 20px 32px;
+    background: var(--pitch-bg);
+    color: var(--pitch-text);
+    font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia;
+    max-width: 620px;
+    margin: 0 auto;
+}
+
+.pitch-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.pitch-eyebrow,
+.pitch-label {
+    color: var(--pitch-muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    margin: 0 0 10px;
+}
+
+.pitch-header h1 {
+    font-size: clamp(2rem, 7vw, 3rem);
+    margin: 0 0 10px;
+    letter-spacing: -0.04em;
+}
+
+.pitch-header > p:last-child {
+    color: var(--pitch-muted);
+    line-height: 1.6;
+    margin: 0;
+}
+
+.pitch-stats {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.pitch-stats > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    background: var(--pitch-card);
+    border: 1px solid var(--pitch-border);
+    border-radius: 14px;
+    min-width: 110px;
+    padding: 12px 20px;
+}
+
+.pitch-stats span {
+    color: var(--pitch-muted);
+    font-size: 0.8rem;
+}
+
+.pitch-stats strong {
+    font-size: 1.35rem;
+}
+
+.pitch-card {
+    background: var(--pitch-card);
+    border: 1px solid var(--pitch-border);
+    border-radius: 20px;
+    padding: 28px 24px;
+    margin-bottom: 18px;
+    text-align: center;
+    box-shadow: 0 8px 24px rgb(50 50 40 / 4%);
+}
+
+.pitch-target,
+.pitch-detected {
+    font-size: clamp(3.5rem, 15vw, 5rem);
+    font-weight: 700;
+    letter-spacing: -0.06em;
+    line-height: 1.1;
+    margin: 12px 0 4px;
+}
+
+.pitch-frequency,
+.pitch-cents {
+    color: var(--pitch-muted);
+    font-size: 0.9rem;
+    margin: 8px 0 20px;
+}
+
+.pitch-button {
+    border: 0;
+    border-radius: 12px;
+    padding: 13px 18px;
+    min-height: 46px;
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 650;
+    cursor: pointer;
+    transition: background 150ms ease, transform 150ms ease;
+}
+
+.pitch-button:hover {
+    transform: translateY(-1px);
+}
+
+.pitch-button:focus-visible {
+    outline: 3px solid var(--pitch-accent);
+    outline-offset: 3px;
+}
+
+.pitch-button-primary {
+    display: block;
+    width: 100%;
+    color: white;
+    background: var(--pitch-accent);
+}
+
+.pitch-button-primary:hover {
+    background: #62775c;
+}
+
+.pitch-button-secondary {
+    color: var(--pitch-text);
+    background: var(--pitch-accent-light);
+    margin-top: 10px;
+}
+
+.pitch-button-secondary:hover {
+    background: #dce6d7;
+}
+
+.pitch-listening-card {
+    padding-top: 26px;
+}
+
+.pitch-detected {
+    color: var(--pitch-accent);
+}
+
+.pitch-status {
+    color: var(--pitch-muted);
+    font-size: 0.95rem;
+    margin: 8px 0 24px;
+}
+
+.pitch-meter {
+    position: relative;
+    height: 12px;
+    border-radius: 99px;
+    background: linear-gradient(
+        to right,
+        #d9a18f 0%,
+        #e8d6a6 35%,
+        #8da985 50%,
+        #e8d6a6 65%,
+        #d9a18f 100%
+    );
+    margin: 0 2px;
+}
+
+.pitch-meter-center {
+    position: absolute;
+    left: 50%;
+    top: -5px;
+    height: 22px;
+    width: 2px;
+    background: var(--pitch-text);
+    opacity: 0.5;
+}
+
+.pitch-meter-indicator {
+    position: absolute;
+    top: 50%;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--pitch-text);
+    border: 3px solid white;
+    box-shadow: 0 1px 5px rgb(0 0 0 / 25%);
+    transform: translate(-50%, -50%);
+    transition: left 80ms linear;
+}
+
+.pitch-meter-labels {
+    display: flex;
+    justify-content: space-between;
+    color: var(--pitch-muted);
+    font-size: 0.75rem;
+    margin: 10px 0 0;
+}
+
+.pitch-cents {
+    min-height: 20px;
+    margin: 14px 0 20px;
+}
+
+.pitch-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.pitch-actions .pitch-button-secondary {
+    margin-top: 0;
+}
+
+.pitch-message {
+    color: var(--pitch-text);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin: 18px 0 0;
+}
+
+.pitch-error {
+    color: #a34536;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    margin: 12px 0 0;
+}
+
+.pitch-footer {
+    color: var(--pitch-muted);
+    font-size: 0.8rem;
+    line-height: 1.5;
+    text-align: center;
+    margin-top: 28px;
+}
+
+@media (max-width: 420px) {
+    .pitch-page {
+        padding: 32px 16px 24px;
+    }
+
+    .pitch-card {
+        padding: 24px 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pitch-button,
+    .pitch-meter-indicator {
+        transition: none;
+    }
+}
