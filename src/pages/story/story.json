@@ -2,7 +2,7 @@
 {
   "title": "A Christmas Surprise",
   "subtitle": "Who could it be?",
-  "background": "/christmas/story/backgrounds/japan_christmas_city.jpg",
+  "background": "/public/christmas/story/backgrounds/japan_christmas_city.jpg",
   "start": "opening",
   "startScreen": {
     "title": "An Unexpected Christmas Hangout",
@@ -30,7 +30,7 @@
   },
   "nodes": {
     "opening": {
-        "background": "/christmas/story/backgrounds/japan_christmas_city.jpg",
+        "background": "/public/christmas/story/backgrounds/japan_christmas_city.jpg",
         "text": "(Woah... Where am I?)",
         "next": "opening_1"
     },
