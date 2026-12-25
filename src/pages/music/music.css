@@ -1,0 +1,337 @@
+/* Establishing the visual theme and centered page layout. */
+.music-page {
+    --music-bg: #f8f6f1;
+    --music-card: #ffffff;
+    --music-text: #3e7e3d;
+    --music-muted: #365b35;
+    --music-accent: #ba0d0d;
+    --music-accent-light: #f3c6c3;
+    --music-border: #e8e6df;
+
+    min-height: 100vh;
+    padding: 48px 20px 32px;
+    background: var(--music-bg);
+    color: var(--music-text);
+    font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia;
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.music-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.music-eyebrow,
+.music-label {
+    color: var(--music-muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    margin: 0 0 10px;
+}
+
+.music-header h1 {
+    font-size: clamp(2rem, 7vw, 3rem);
+    margin: 0 0 10px;
+    letter-spacing: -0.04em;
+}
+
+.music-header > p:last-child {
+    color: var(--music-muted);
+    line-height: 1.6;
+    margin: 0;
+}
+
+.music-stats {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.music-stats > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    background: var(--music-card);
+    border: 1px solid var(--music-border);
+    border-radius: 14px;
+    min-width: 110px;
+    padding: 12px 20px;
+}
+
+.music-stats span {
+    color: var(--music-muted);
+    font-size: 0.8rem;
+}
+
+.music-stats strong {
+    font-size: 1.35rem;
+}
+
+.music-card {
+    background: var(--music-card);
+    border: 1px solid var(--music-border);
+    border-radius: 20px;
+    padding: 26px 24px;
+    margin-bottom: 18px;
+    box-shadow: 0 8px 24px rgb(50 50 40 / 4%);
+}
+
+.music-prompt {
+    text-align: center;
+}
+
+.music-prompt h2 {
+    font-size: clamp(3rem, 12vw, 4.5rem);
+    line-height: 1;
+    letter-spacing: -0.05em;
+    margin: 14px 0 8px;
+}
+
+.music-prompt > p:not(.music-label) {
+    color: var(--music-muted);
+    margin: 0 0 18px;
+    text-transform: capitalize;
+}
+
+.music-button {
+    border: 0;
+    border-radius: 12px;
+    padding: 13px 18px;
+    min-height: 46px;
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 650;
+    cursor: pointer;
+    transition: background 150ms ease, transform 150ms ease;
+}
+
+.music-button:hover:not(:disabled) {
+    transform: translateY(-1px);
+}
+
+.music-button:focus-visible,
+.piano-key:focus-visible {
+    outline: 3px solid var(--music-accent);
+    outline-offset: 3px;
+}
+
+.music-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+}
+
+.music-button-primary {
+    color: white;
+    background: var(--music-accent);
+}
+
+.music-button-primary:hover:not(:disabled) {
+    background: #62775c;
+}
+
+.music-button-secondary {
+    color: var(--music-text);
+    background: var(--music-accent-light);
+}
+
+.music-button-secondary:hover:not(:disabled) {
+    background: #dce6d7;
+}
+
+.music-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.music-section-heading .music-label {
+    margin-bottom: 5px;
+}
+
+.music-hint {
+    color: var(--music-muted);
+    font-size: 0.85rem;
+    margin: 0;
+}
+
+.music-note-count {
+    color: var(--music-accent);
+    background: var(--music-accent-light);
+    border-radius: 99px;
+    padding: 7px 11px;
+    font-size: 0.78rem;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+/* Layering black keys above the white keys to form the keyboard. */
+.piano-keyboard {
+    position: relative;
+    width: 100%;
+    height: clamp(135px, 27vw, 190px);
+    user-select: none;
+    touch-action: manipulation;
+}
+
+.piano-white-keys {
+    display: flex;
+    width: 100%;
+    height: 100%;
+}
+
+.piano-key {
+    position: relative;
+    padding: 0;
+    cursor: pointer;
+    font: inherit;
+    transition: background 100ms ease;
+}
+
+.piano-white-key {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    background: #fff;
+    border: 1px solid #c9c9c2;
+    border-radius: 0 0 6px 6px;
+    color: #85877e;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 10px;
+}
+
+.piano-white-key + .piano-white-key {
+    border-left: 0;
+}
+
+.piano-white-key.selected {
+    background: #dce9d6;
+    border-color: var(--music-accent);
+    color: #43583d;
+}
+
+.piano-white-key span {
+    font-size: clamp(0.55rem, 1.5vw, 0.75rem);
+    pointer-events: none;
+}
+
+.piano-black-keys {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.piano-black-key {
+    position: absolute;
+    top: 0;
+    width: calc(100% / 14 * 0.62);
+    height: 62%;
+    transform: translateX(-50%);
+    background: #343630;
+    border: 1px solid #242620;
+    border-radius: 0 0 5px 5px;
+    z-index: 1;
+    pointer-events: auto;
+}
+
+.piano-black-key:hover:not(:disabled) {
+    background: #50564b;
+}
+
+.piano-black-key.selected {
+    background: var(--music-accent);
+    border-color: #53664d;
+}
+
+.piano-key:disabled {
+    cursor: default;
+}
+
+.music-selected {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    text-align: center;
+    padding: 20px 0 18px;
+}
+
+.music-selected span {
+    color: var(--music-muted);
+    font-size: 0.8rem;
+}
+
+.music-selected strong {
+    min-height: 22px;
+    font-size: 0.95rem;
+}
+
+.music-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.music-actions .music-button-primary {
+    flex: 1;
+}
+
+.music-feedback {
+    color: var(--music-text);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    text-align: center;
+    min-height: 22px;
+    margin: 18px 0 0;
+}
+
+.music-footer {
+    color: var(--music-muted);
+    font-size: 0.8rem;
+    line-height: 1.5;
+    text-align: center;
+    margin-top: 28px;
+}
+
+.cat-piano {
+    width: 10%;
+}
+
+@media (max-width: 520px) {
+    .music-page {
+        padding: 32px 14px 24px;
+    }
+
+    .music-card {
+        padding: 22px 14px;
+    }
+
+    .music-section-heading {
+        align-items: flex-start;
+    }
+
+    .music-hint {
+        max-width: 230px;
+        line-height: 1.4;
+    }
+
+    .music-actions {
+        flex-direction: column;
+    }
+
+    .music-actions .music-button {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .music-button,
+    .piano-key {
+        transition: none;
+    }
+}

@@ -7,6 +7,7 @@ import Music from "./pages/Music.jsx";
 import Birthday from "./pages/Birthday.jsx";
 import FocusPage from "./pages/focus/FocusPage.jsx";
 import PitchPage from "./pages/pitch/PitchPage.jsx";
+import MusicPage from "./pages/music/MusicPage.jsx";
 
 export default function App() {
     const location = useLocation();
@@ -25,6 +26,7 @@ export default function App() {
                 <Route path="/madre_birthday" element={<Birthday />} />
                 <Route path="/mm_christmas" element={<FocusPage />} />
                 <Route path="/dd_christmas" element={<PitchPage />} />
+                <Route path="/sn_christmas" element={<MusicPage />} />
             </Routes>
         </>
     );
