@@ -1,0 +1,285 @@
+
+{
+  "title": "A Christmas Surprise",
+  "subtitle": "Who could it be?",
+  "background": "/christmas/story/backgrounds/japan_christmas_city.jpg",
+  "start": "opening",
+  "startScreen": {
+    "title": "An Unexpected Christmas Hangout",
+    "subtitle": "Who awaits you in this foreign land?",
+    "buttonText": "Start"
+  },
+  "endScreen": {
+    "title": "Merry Christmas!",
+    "message": "Thanks for hanging out with us. We hope your Christmas is Project Diva-tastic!",
+    "buttonText": "Speak with them again"
+  },
+  "characters": {
+    "Miku": {
+      "name": "Hatsune Miku",
+      "sprite": "/christmas/story/characters/miku.png"
+    },
+    "Luka": {
+      "name": "Megurine Luka",
+      "sprite": "/christmas/story/characters/luka.png"
+    },
+    "Rin": {
+      "name": "Kagamine Rin",
+      "sprite": "/christmas/story/characters/rin.png"
+    }
+  },
+  "nodes": {
+    "opening": {
+        "background": "/christmas/story/backgrounds/japan_christmas_city.jpg",
+        "text": "(Woah... Where am I?)",
+        "next": "opening_1"
+    },
+    "opening_1": {
+        "text": "(It looks like... the motherland of Japan!)",
+        "next": "opening_2"
+    },
+    "opening_2": {
+        "text": "(That's great and all, but now I'm all alone on Christmas. It's not like I have any friends waiting for me...)",
+        "next": "opening_3"
+    },
+    "opening_3": {
+        "text": "(I decide to look for a way out of here. Maybe that nice yakuza man over there will let me borrow his keitai denwa.) (That means \"cell phone.\")",
+        "next": "opening_4"
+    },
+    "opening_4": {
+        "speaker": "???",
+        "text": "Hey! You! Stop right there!!",
+        "next": "opening_5"
+    },
+    "opening_5": {
+        "text": "(Uh oh! It looks like this is the end for me.)",
+        "next": "opening_6"
+    },
+    "opening_6": {
+        "text": "(But wait a minute... that didn't sound like someone trying to kill me. No, it sounded like...)",
+        "next": "miku_arrives"
+    },
+    "miku_arrives": {
+      "speaker": "Miku",
+      "text": "Justin! You're finally here! We were wondering when you'd show up.",
+      "position": "center",
+      "transform": {
+        "scale": 1.0
+      },
+      "next": "justin_disbelief"
+    },
+    "justin_disbelief": {
+      "text": "Hatsune Miku? ...Am I dreaming?",
+      "next": "rin_arrives"
+    },
+    "rin_arrives": {
+      "speaker": "Rin",
+      "text": "No, you silly baka!! You're here for our awesome Christmas get-together, remember?",
+      "position": "left",
+      "transform": {
+        "scale": 1.05,
+        "rotate": -2
+      },
+      "next": "luka_arrives"
+    },
+    "luka_arrives": {
+      "speaker": "Luka",
+      "text": "I am also here and real.",
+      "position": "right",
+      "transform": {
+        "scale": 1.0
+      },
+      "next": "justin_disbelief_1"
+    },
+    "justin_disbelief_1": {
+      "text": "Luka? Rin? I can't believe this is really happening...",
+      "next": "explanation"
+    },
+    "explanation": {
+      "speaker": "Miku",
+      "text": "Oh, we told you to join us, but we never explained the plan, did we?",
+      "next": "explanation_1"
+    },
+    "explanation_1": {
+      "speaker": "Luka",
+      "text": "At first, we were going to sing for all of the people of Japan. We realized that we do that all the time.",
+      "next": "explanation_2"
+    },
+    "explanation_2": {
+      "speaker": "Rin",
+      "text": "That wouldn't be very special, would it? So, instead, we decided we'd do what normal people do on Christmas.",
+      "next": "question"
+    },
+    "question": {
+      "speaker": "Miku",
+      "text": "We know you told Santa you wanted to spend time with us. You're also an adult human man. So it's up to you!",
+      "next": "player_choice"
+    },
+    "player_choice": {
+      "speaker": "Miku",
+      "text": "How would you like to spend the rest of this Christmas gathering?",
+      "choices": [
+        {
+          "text": "Go caroling",
+          "next": "choice_caroling"
+        },
+        {
+          "text": "Drink hot chocolate",
+          "next": "choice_chocolate"
+        },
+        {
+          "text": "Just spend time talking with everyone",
+          "next": "choice_chat"
+        }
+      ]
+    },
+
+    "choice_caroling": {
+      "speaker": "Luka",
+      "text": "That's a wonderful choice. We love singing.",
+      "next": "choice_caroling_1"
+    },
+    "choice_caroling_1": {
+      "speaker": "Miku",
+      "text": "Let's go sing for the people in Shibuya. Then we can hit Shinjuku, and then—",
+      "next": "choice_caroling_2"
+    },
+    "choice_caroling_2": {
+      "text": "Let's not get ahead of ourselves, my beautiful darling babe. Let's just see where the night takes us...",
+      "next": "choice_caroling_3"
+    },
+    "choice_caroling_3": {
+      "speaker": "Miku",
+      "text": "Please do not call me that.",
+      "transition": {
+        "type": "fade",
+        "color": "#000000",
+        "duration": 1000
+      },
+      "next": "choice_caroling_4"
+    },
+    "choice_caroling_4": {
+      "background": "/christmas/story/backgrounds/black.jpg",
+      "text": "(Off we went into the night, caroling across Japan. We even got to sing Snow Song Show for the prime minister.)",
+      "next": "choice_caroling_5"
+    },
+    "choice_caroling_5": {
+      "background": "/christmas/story/backgrounds/black.jpg",
+      "text": "(After a long night of caroling, they all returned to their respective beep boop robot homes.)",
+      "next": "choice_caroling_6"
+    },
+    "choice_caroling_6": {
+      "background": "/christmas/story/backgrounds/black.jpg",
+      "text": "(Before I knew it, I was back in San Diego. Merry Christmas to all, and to all a good night.)",
+      "next": null
+    },
+
+    "choice_chocolate": {
+      "speaker": "Luka",
+      "text": "That sounds lovely. Something warm and sweet is perfect for a cold winter evening.",
+      "next": "choice_chocolate_rin"
+    },
+    "choice_chocolate_rin": {
+      "speaker": "Rin",
+      "text": "I'll take mine with extra marshmallows!",
+      "next": "chocolate_ew"
+    },
+    "chocolate_ew": {
+      "text": "Ladies... *tips Christmas fedora* ...I'll make sure there's plenty to go around.",
+      "next": "chocolate_miku_ew"
+    },
+    "chocolate_miku_ew": {
+      "speaker": "Miku",
+      "text": "Ew. What? What was that about? Did you guys hear that?",
+      "next": "chocolate_rin_ew"
+    },
+    "chocolate_rin_ew": {
+      "speaker": "Rin",
+      "text": "Why would you say that? That was soooooo weird.",
+      "next": "chocolate_luka_ew"
+    },
+    "chocolate_luka_ew": {
+      "speaker": "Luka",
+      "text": "Great. You've ruined Christmas, Justin. Just great.",
+      "next": "chocolate_resolution"
+    },
+    "chocolate_resolution": {
+      "text": "(Shoot... I really screwed this up! I had better be cool.)",
+      "next": "chocolate_resolution_1"
+    },
+    "chocolate_resolution_1": {
+      "text": "Sorry about that, guys. I just meant I'll make sure to buy enough for everyone.",
+      "next": "chocolate_resolution_2"
+    },
+    "chocolate_resolution_2": {
+      "speaker": "Miku",
+      "text": "It's okay, Justin. That was a weird tone of voice you used earlier, but we still forgive you.",
+      "next": "chocolate_resolution_3"
+    },
+    "chocolate_resolution_3": {
+      "speaker": "Luka",
+      "text": "If we're all ready, let's head over to the conbini (convience store in Japanese) to buy some powder hot chocolate.",
+      "transition": {
+        "type": "fade",
+        "color": "#000000",
+        "duration": 1000
+      },
+      "next": "chocolate_resolution_4"
+    },
+    "chocolate_resolution_4": {
+      "background": "/christmas/story/backgrounds/black.jpg",
+      "text": "(The rest of the night, we drank oishii sugoi Japanese hot chocolate with lots and lots of marshmallows. We drifted off eventually.)",
+      "next": "choice_caroling_6"
+    },
+
+    "choice_chat": {
+      "speaker": "Miku",
+      "text": "Then let's take our time and have a little chat. There's no rush when we're all together.",
+      "next": "choice_chat_luka"
+    },
+    "choice_chat_luka": {
+      "speaker": "Luka",
+      "text": "I think that's a nice idea. It's nice to have a moment to simply enjoy each other's company.",
+      "next": "reunion"
+    },
+    "reunion": {
+      "speaker": "Miku",
+      "text": "Ummm... Well, we're glad you're here!",
+      "next": "rin_message"
+    },
+    "rin_message": {
+      "speaker": "Rin",
+      "text": "Hey, Miku! Did you tell him about that surprise we've been planning yet?",
+      "next": "shush_message"
+    },
+    "shush_message": {
+      "speaker": "Miku",
+      "text": "Shhh!! We promised Santa we'd keep that a secret...!",
+      "next": "justin_ew"
+    },
+    "justin_ew": {
+      "text": "Ladies... is the surprise that you all want to take me on a nice romantic Christmas date?",
+      "next": "miku_ew"
+    },
+    "miku_ew": {
+      "speaker": "Miku",
+      "text": "Ew. What? No. You're cool or whatever, but... you know...",
+      "next": "luka_message"
+    },
+    "luka_message": {
+      "speaker": "Luka",
+      "text": "We just wanted to remind you that we appreciate that you play our game. We hope you have a wonderful Christmas this Christmas. 2026.",
+      "next": "amen"
+    },
+    "amen": {
+      "speaker": "(All three)",
+      "text": "In Jesus' name we pray...amen.",
+      "next": "final_message"
+    },
+    "final_message": {
+      "speaker": "Miku",
+      "text": "Merry Christmas! From all three of us!",
+      "next": null
+    }
+  }
+}

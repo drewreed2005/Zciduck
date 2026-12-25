@@ -1,0 +1,278 @@
+
+.story-page {
+    min-height: 100vh;
+    width: 100%;
+    background: #171b29;
+    color: #fff;
+    font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia;
+    overflow: hidden;
+}
+
+/* Centering the title and ending screens */
+.story-title-screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 24px;
+    text-align: center;
+    background:
+        linear-gradient(rgba(20, 25, 40, 0.72), rgba(20, 25, 40, 0.88)),
+        radial-gradient(ellipse at top, #657b9b, #242b40 65%);
+}
+
+.story-end-screen {
+    background:
+        linear-gradient(rgba(20, 25, 40, 0.65), rgba(20, 25, 40, 0.85)),
+        radial-gradient(ellipse at top, #8c6f82, #242b40 65%);
+}
+
+.story-title-content {
+    width: 100%;
+    max-width: 600px;
+}
+
+.story-eyebrow {
+    margin-bottom: 16px;
+    color: #c9e8cd;
+    font-size: 0.8rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.story-title-content h1 {
+    margin: 0 0 20px;
+    font-size: clamp(2.2rem, 8vw, 4rem);
+    line-height: 1.1;
+}
+
+.story-title-content > p:not(.story-eyebrow) {
+    margin: 0 auto 32px;
+    max-width: 460px;
+    color: #e1e2ea;
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+.story-main-button {
+    padding: 14px 28px;
+    border: 0;
+    border-radius: 999px;
+    background: #6d1212;
+    color: #c7ffd8;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 150ms ease, background 150ms ease;
+}
+
+.story-main-button:hover {
+    transform: translateY(-2px);
+    background: #f1cfe0;
+}
+
+/* Establishing the scene as the positioning context for portraits */
+.story-stage {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    background-color: #34384a;
+    background-image: linear-gradient(135deg, #536078, #292d40);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+/* Keeping character art anchored to the bottom of the scene */
+.story-portrait {
+    position: absolute;
+    bottom: 0;
+    width: auto;
+    height: min(78vh, 760px);
+    max-width: 85vw;
+    object-fit: contain;
+    object-position: bottom;
+    pointer-events: none;
+    transform-origin: bottom center;
+    transition: left 300ms ease, transform 300ms ease;
+}
+
+.story-portrait-left {
+    left: 8%;
+}
+
+.story-portrait-right {
+    left: 92%;
+}
+
+.story-portrait-center {
+    left: 50%;
+}
+
+/* Separating dialogue controls from the character artwork */
+.story-dialogue-area {
+    position: absolute;
+    z-index: 2;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 24px 16px max(20px, env(safe-area-inset-bottom));
+}
+
+.story-dialogue-box {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    min-height: 150px;
+    padding: 30px 22px 26px;
+    border: 1px solid rgba(190, 0, 0, 0.3);
+    border-radius: 12px;
+    background: rgba(0, 87, 3, 0.91);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+}
+
+.story-speaker {
+    position: absolute;
+    top: -17px;
+    left: 18px;
+    padding: 7px 17px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 7px;
+    background: #be0000;
+    color: #fff6f6;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.story-dialogue-text {
+    margin: 0;
+    min-height: 65px;
+    color: #fff;
+    font-size: 1rem;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: normal;
+    word-break: normal;
+}
+
+.story-cursor {
+    display: inline-block;
+    margin-left: 2px;
+    animation: story-blink 0.8s steps(2, start) infinite;
+}
+
+@keyframes story-blink {
+    to {
+        visibility: hidden;
+    }
+}
+
+.story-continue {
+    display: block;
+    margin-top: 12px;
+    color: #b0ffba;
+    font-size: 0.75rem;
+    text-align: right;
+}
+
+/* Giving player choices a distinct appearance from dialogue advancement */
+.story-choices {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    max-width: 900px;
+}
+
+.story-choice {
+    width: 100%;
+    padding: 13px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 8px;
+    background: #137e00;
+    color: #fff;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background 150ms ease, border-color 150ms ease;
+}
+
+.story-choice:hover {
+    border-color: #137e00;
+    background: #37902f;
+}
+
+.story-main-button:focus-visible,
+.story-choice:focus-visible,
+.story-dialogue-box:focus-visible {
+    outline: 3px solid #137e00;
+    outline-offset: 3px;
+}
+
+/* Fading the screen over the current scene during transitions */
+.story-transition-overlay {
+    position: fixed;
+    z-index: 10;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition-property: opacity;
+    transition-timing-function: ease;
+}
+
+.story-transition-overlay.is-visible {
+    opacity: 1;
+}
+
+@media (min-width: 700px) {
+    .story-dialogue-area {
+        padding: 32px 36px;
+    }
+
+    .story-dialogue-box {
+        min-height: 165px;
+        padding: 32px 30px 26px;
+    }
+
+    .story-dialogue-text {
+        font-size: 1.1rem;
+    }
+
+    .story-choices {
+        flex-direction: row;
+        justify-content: center;
+    }
+
+    .story-choice {
+        flex: 1;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .story-portrait {
+        height: 65vh;
+        max-width: 100vw;
+    }
+
+    .story-dialogue-area {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    .story-dialogue-box {
+        min-height: 145px;
+        padding: 28px 17px 20px;
+    }
+
+    .story-dialogue-text {
+        font-size: 1.1rem;
+    }
+}
